@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kicker Tournament</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="theme-toggle">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="christmas-toggle">
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label">🎄 Christmas Mode</span>
+            </div>
+            <div class="logo">
+                <span class="ball">⚽</span>
+                <h1>Kicker Tournament</h1>
+                <span class="ball">⚽</span>
+            </div>
+            <p class="subtitle">Table Football Championship</p>
+        </header>
+
+        <!-- Registration Phase -->
+        <section id="registration-phase" class="phase active">
+            <div class="card">
+                <h2>👥 Register Players/Teams</h2>
+                <p class="info-text">Add 2 or more players to start the tournament. For a proper bracket, use 4, 8, 16, or 32 players.</p>
+                
+                <div class="input-group">
+                    <input type="text" id="player-name" placeholder="Enter player/team name..." maxlength="30">
+                    <button id="add-player-btn" class="btn btn-primary">
+                        <span>+</span> Add Player
+                    </button>
+                </div>
+
+                <div id="players-list" class="players-list">
+                    <!-- Players will be added here -->
+                </div>
+
+                <div class="player-count">
+                    <span id="player-count">0</span> players registered
+                </div>
+
+                <button id="start-tournament-btn" class="btn btn-success btn-large" disabled>
+                    🏆 Start Tournament
+                </button>
+            </div>
+        </section>
+
+        <!-- Tournament Phase -->
+        <section id="tournament-phase" class="phase">
+            <div class="tournament-header">
+                <h2>🏆 Tournament Bracket</h2>
+                <button id="new-tournament-btn" class="btn btn-secondary">New Tournament</button>
+            </div>
+
+            <div id="bracket-container" class="bracket-container">
+                <!-- Bracket will be generated here -->
+            </div>
+
+            <!-- Match Modal -->
+            <div id="match-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="round-name">Round Name</h3>
+                        <span class="match-number">Match <span id="match-number">1</span></span>
+                    </div>
+                    
+                    <div class="match-players">
+                        <div class="player-score-input">
+                            <div class="player-name" id="modal-player1">Player 1</div>
+                            <div class="score-control">
+                                <button class="score-btn minus" data-player="1">−</button>
+                                <input type="number" id="score1" class="score-input" value="0" min="0" max="99">
+                                <button class="score-btn plus" data-player="1">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="vs-divider">VS</div>
+                        
+                        <div class="player-score-input">
+                            <div class="player-name" id="modal-player2">Player 2</div>
+                            <div class="score-control">
+                                <button class="score-btn minus" data-player="2">−</button>
+                                <input type="number" id="score2" class="score-input" value="0" min="0" max="99">
+                                <button class="score-btn plus" data-player="2">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button id="submit-score-btn" class="btn btn-primary btn-large">
+                            ✓ Submit Result
+                        </button>
+                    </div>
+                    <p class="modal-hint">Enter the final score. The player with the higher score wins!</p>
+                </div>
+            </div>
+
+            <!-- Winner Modal -->
+            <div id="winner-modal" class="modal">
+                <div class="modal-content winner-content">
+                    <div class="confetti"></div>
+                    <div class="trophy">🏆</div>
+                    <h2>Tournament Champion!</h2>
+                    <div class="winner-name" id="winner-name">Winner</div>
+                    <div class="celebration">🎉 Congratulations! 🎉</div>
+                    <button id="close-winner-btn" class="btn btn-success btn-large">
+                        Start New Tournament
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Made with ❤️ by AI</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
